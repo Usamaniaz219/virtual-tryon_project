@@ -1,0 +1,3 @@
+
+COMFYUI_URL = "http://127.0.0.1:8188"
+OUTPUT_DIR = "output"
