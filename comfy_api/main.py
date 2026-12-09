@@ -1,6 +1,7 @@
 
 from fastapi import FastAPI, UploadFile, File, Form
-from fastapi.responses import Response
+from fastapi.responses import JSONResponse, Response
+import logging
 import uuid
 import websocket
 import json
@@ -10,7 +11,9 @@ from .service import upload_image_bytes, get_image, get_history, queue_prompt
 from .config import COMFYUI_URL
 from .workflow_manager import load_workflow, update_workflow
 
-app = FastAPI()
+logger = logging.getLogger("comfy_api")
+
+app = FastAPI(title="Virtual Try-On API")
 
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -109,13 +112,13 @@ async def generate(
     # Run
     try:
         results = execute_workflow(img1_content, img1_name, img2_content, img2_name, prompt, threshold)
-    except Exception as e:
-        import traceback
-        traceback.print_exc()
-        return Response(content=f"Error: {str(e)}\n{traceback.format_exc()}", status_code=500)
+    except Exception:
+        # Log the full traceback on the server; don't send it to the client
+        logger.exception("ComfyUI workflow failed")
+        return JSONResponse({"error": "Image generation failed. Check that ComfyUI is running."}, status_code=500)
     
     if not results:
-        return {"error": "No image generated"}
+        return JSONResponse({"error": "No image generated"}, status_code=500)
         
     # Return first image
     return Response(content=results[0], media_type="image/png")
