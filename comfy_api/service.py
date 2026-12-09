@@ -30,7 +30,14 @@ def upload_image_bytes(file_bytes, filename, image_type="input", overwrite=False
         "overwrite": str(overwrite).lower()
     }
     response = requests.post(f"{COMFYUI_URL}/upload/image", files=files, data=data)
+    response.raise_for_status()
     return response.json()
+
+def comfy_image_ref(upload_result):
+    """Turn ComfyUI's upload response into the value LoadImage expects."""
+    name = upload_result["name"]
+    subfolder = upload_result.get("subfolder") or ""
+    return f"{subfolder}/{name}" if subfolder else name
 
 def get_image(filename, subfolder, folder_type):
     data = {"filename": filename, "subfolder": subfolder, "type": folder_type}

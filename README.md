@@ -53,6 +53,7 @@ flowchart LR
 │   └── config.py               # ComfyUI URL
 ├── frontend/                   # Next.js UI
 ├── scripts/smoke_test.py       # Sends two images to the backend and saves the result
+├── tests/                      # Pytest suite with ComfyUI mocked
 └── requirements.txt
 ```
 
@@ -124,10 +125,18 @@ python scripts/smoke_test.py person.jpg garment.jpg --prompt shirt --out result.
 
 Health check: `{"status": "ComfyUI Wrapper running"}`.
 
+## Tests
+
+```bash
+pip install pytest httpx
+pytest -q
+```
+
+The tests mock ComfyUI, so they run without it, a GPU or any models. They check that the workflow receives the filenames ComfyUI actually stored the uploads under, and that errors come back as short JSON messages.
+
 ## Limitations and next steps
 
 - The garment isn't warped to the body. A pose-aware or diffusion-based try-on model (for example IDM-VTON or OOTDiffusion in ComfyUI) would handle arbitrary photos.
-- If you upload a different image under a filename ComfyUI has already seen, ComfyUI stores it under a new name. The backend still uses the original name, so the workflow runs on the earlier image. Until this is fixed, give each upload a unique filename.
 - The frontend's backend URL (`http://localhost:8000`) is hard-coded in `frontend/src/app/page.tsx`.
 
 ## License

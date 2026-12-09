@@ -7,7 +7,7 @@ import websocket
 import json
 import threading
 import time
-from .service import upload_image_bytes, get_image, get_history, queue_prompt
+from .service import upload_image_bytes, comfy_image_ref, get_image, get_history, queue_prompt
 from .config import COMFYUI_URL
 from .workflow_manager import load_workflow, update_workflow
 
@@ -32,13 +32,15 @@ app.add_middleware(
 # or use a blocking call with WS.
 
 def execute_workflow(image1_bytes, image1_name, image2_bytes, image2_name, prompt_text, threshold):
-    # 1. Upload Images
-    upload_image_bytes(image1_bytes, image1_name)
-    upload_image_bytes(image2_bytes, image2_name)
+    # 1. Upload Images. ComfyUI may store an upload under a different name
+    # (e.g. "photo (1).png" when "photo.png" already exists with other
+    # content), so the workflow must use the name ComfyUI returns.
+    stored_image1 = comfy_image_ref(upload_image_bytes(image1_bytes, image1_name))
+    stored_image2 = comfy_image_ref(upload_image_bytes(image2_bytes, image2_name))
     
     # 2. Prepare Workflow
     workflow = load_workflow()
-    workflow = update_workflow(workflow, image1_name, image2_name, prompt_text, threshold)
+    workflow = update_workflow(workflow, stored_image1, stored_image2, prompt_text, threshold)
     
     # 3. Queue Workflow
     client_id = str(uuid.uuid4())
