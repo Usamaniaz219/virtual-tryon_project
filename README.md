@@ -1,5 +1,6 @@
 # Virtual Try-On
 
+[![CI](https://github.com/Usamaniaz219/virtual-tryon_project/actions/workflows/ci.yml/badge.svg)](https://github.com/Usamaniaz219/virtual-tryon_project/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
