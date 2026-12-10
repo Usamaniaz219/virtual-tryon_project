@@ -1,7 +1,6 @@
 
 import json
 import uuid
-import websocket
 import urllib.request
 import urllib.parse
 import requests # efficient for multipart upload

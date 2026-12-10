@@ -5,9 +5,7 @@ import logging
 import uuid
 import websocket
 import json
-import threading
-import time
-from .service import upload_image_bytes, comfy_image_ref, get_image, get_history, queue_prompt
+from .service import upload_image_bytes, comfy_image_ref, get_image, get_history
 from .config import COMFYUI_URL
 from .workflow_manager import load_workflow, update_workflow
 

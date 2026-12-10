@@ -61,7 +61,7 @@ flowchart TD
 
 ### Prerequisites
 
-- Python 3.10+ and Node.js 18+
+- Python 3.10+ and Node.js 20.9+ (required by Next.js 16)
 - [ComfyUI](https://github.com/comfyanonymous/ComfyUI). A GPU is strongly recommended, since SAM ViT-H is large.
 
 ### 1. Set up ComfyUI

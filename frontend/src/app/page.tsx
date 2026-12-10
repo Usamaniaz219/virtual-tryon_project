@@ -7,6 +7,23 @@ import axios from "axios";
 import { Loader2, Sparkles, Shirt, Eye } from "lucide-react";
 import Image from "next/image";
 
+// The request asks for a blob, so error bodies arrive as a Blob too:
+// read it as text and pull out the backend's {"error": "..."} message.
+async function readErrorMessage(err: unknown): Promise<string | null> {
+  if (!axios.isAxiosError(err)) return null;
+  const data: unknown = err.response?.data;
+  try {
+    const text = data instanceof Blob ? await data.text() : typeof data === "string" ? data : null;
+    if (!text) return null;
+    const body = JSON.parse(text);
+    // Only show plain-text messages: FastAPI validation errors put a list in `detail`.
+    const message = body?.error ?? body?.detail;
+    return typeof message === "string" ? message : null;
+  } catch {
+    return null;
+  }
+}
+
 export default function Home() {
   const [personImage, setPersonImage] = useState<File | null>(null);
   const [clothImage, setClothImage] = useState<File | null>(null);
@@ -38,9 +55,12 @@ export default function Home() {
 
       const url = URL.createObjectURL(response.data);
       setGeneratedImage(url);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
-      setError(err.response?.data?.detail || "Failed to generate image. Ensure ComfyUI backend is running.");
+      setError(
+        (await readErrorMessage(err)) ??
+          "Failed to generate image. Ensure ComfyUI backend is running."
+      );
     } finally {
       setLoading(false);
     }
@@ -92,7 +112,7 @@ export default function Home() {
                 placeholder="e.g. shirt, pant, dress"
                 className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
               />
-              <p className="text-xs text-gray-500">Describe the item to replace (default: "shirt")</p>
+              <p className="text-xs text-gray-500">Describe the item to replace (default: &quot;shirt&quot;)</p>
             </div>
 
             <button

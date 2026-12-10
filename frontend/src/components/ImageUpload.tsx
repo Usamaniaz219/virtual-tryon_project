@@ -11,7 +11,7 @@ interface ImageUploadProps {
     selectedImage: File | null;
 }
 
-const ImageUpload: React.FC<ImageUploadProps> = ({ label, onImageSelect, selectedImage }) => {
+const ImageUpload: React.FC<ImageUploadProps> = ({ label, onImageSelect }) => {
     const [preview, setPreview] = useState<string | null>(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const fileInputRef = useRef<HTMLInputElement>(null);
