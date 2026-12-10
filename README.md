@@ -11,12 +11,12 @@ A full-stack app that swaps a garment in a person photo. Describe what to replac
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     UI[Next.js UI] -->|person, garment, prompt| API[FastAPI<br/>POST /generate]
     API -->|upload images, queue workflow| C
 
     subgraph C[ComfyUI workflow]
-        direction LR
+        direction TB
         P[Person photo] --> G[GroundingDINO<br/>find the prompt] --> S[SAM<br/>exact garment mask]
         S --> M[Mask]
         P --> X[Composite]
